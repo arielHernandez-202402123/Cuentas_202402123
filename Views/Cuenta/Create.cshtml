@@ -1,0 +1,74 @@
+﻿@model Cuentas.Models.Cuenta
+@{
+    ViewData["Title"] = "Crear Cuenta";
+}
+
+<!-- ⭐  Título con ícono -->
+<h1><i class="bi bi-plus-circle"></i> Crear Nueva Cuenta</h1>
+<hr />
+
+<div class="row">
+    <!-- Columna más ancha (de 4 a 6) ⭐ -->
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- mb-3 para espaciado -->
+            <div class="form-group mb-3">
+                <label asp-for="numero" class="control-label fw-bold"></label>
+                <input asp-for="numero" class="form-control" placeholder="Ej: 001" />
+                <span asp-validation-for="numero" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="descripcion" class="control-label fw-bold"></label>
+                <input asp-for="descripcion" class="form-control" placeholder="Ej: Caja General" />
+                <span asp-validation-for="descripcion" class="text-danger"></span>
+            </div>
+
+            <!-- Símbolo L en campos de dinero -->
+            <div class="form-group mb-3">
+                <label asp-for="creditos" class="control-label fw-bold"></label>
+                <div class="input-group">
+                    <span class="input-group-text">L</span>
+                    <input asp-for="creditos" class="form-control" placeholder="0.00" />
+                </div>
+                <span asp-validation-for="creditos" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="debitos" class="control-label fw-bold"></label>
+                <div class="input-group">
+                    <span class="input-group-text">L</span>
+                    <input asp-for="debitos" class="form-control" placeholder="0.00" />
+                </div>
+                <span asp-validation-for="debitos" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="balance" class="control-label fw-bold"></label>
+                <div class="input-group">
+                    <span class="input-group-text">L</span>
+                    <input asp-for="balance" class="form-control" placeholder="0.00" />
+                </div>
+                <span asp-validation-for="balance" class="text-danger"></span>
+            </div>
+
+            <!--  Botones con íconos y colores -->
+            <div class="form-group">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-save"></i> Guardar
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Regresar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
